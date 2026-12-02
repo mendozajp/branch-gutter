@@ -1,0 +1,39 @@
+{
+  "name": "branch-gutter",
+  "displayName": "Branch Gutter",
+  "description": "Marks lines committed on the current branch, since it split from the base branch, in the gutter.",
+  "version": "0.0.1",
+  "publisher": "local",
+  "private": true,
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "main": "./out/extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "extensionDependencies": [
+    "vscode.git"
+  ],
+  "contributes": {
+    "configuration": {
+      "title": "Branch Gutter",
+      "properties": {
+        "branchGutter.baseBranch": {
+          "type": "string",
+          "default": "main",
+          "description": "Branch to compare against. Lines committed since the current branch split from it are marked in purple."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p .",
+    "watch": "tsc -watch -p ."
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "@types/vscode": "1.90.0",
+    "typescript": "^7.0.2"
+  }
+}
